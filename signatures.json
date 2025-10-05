@@ -1,0 +1,32 @@
+{
+  "suspicious_name_keywords": [
+    "keylog",
+    "keylogger",
+    "key_capture",
+    "keycapture",
+    "klgr",
+    "hook",
+    "spy",
+    "keymon",
+    "keymonitor",
+    "kbdr",
+    "keyboard"
+  ],
+  "temp_paths": [
+    "/tmp",
+    "C:\\\\Windows\\\\Temp",
+    "AppData\\\\Local\\\\Temp",
+    "/var/tmp"
+  ],
+  "yara_like_patterns": [
+    "GetAsyncKeyState",
+    "SetWindowsHookEx",
+    "SendInput",
+    "RegisterHotKey",
+    "GetForegroundWindow"
+  ],
+  "known_bad_hashes": [
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "recent_seconds_threshold": 604800
+}

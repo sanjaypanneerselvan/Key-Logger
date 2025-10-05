@@ -1,0 +1,128 @@
+[
+  {
+    "timestamp": "2025-10-05T10:20:19.881988+00:00",
+    "total_scanned": 307,
+    "suspicious_count": 1,
+    "top_suspicious": [
+      {
+        "pid": 8944,
+        "name": "PdfPro7Hook.exe",
+        "exe": "C:\\Program Files (x86)\\Nuance\\PDF Professional 7\\PdfPro7Hook.exe",
+        "cmdline": [
+          "C:\\Program Files (x86)\\Nuance\\PDF Professional 7\\PdfPro7Hook.exe"
+        ],
+        "username": "SANJAY\\Sanjay",
+        "create_time": 1759658020.891426,
+        "score": 4,
+        "reasons": [
+          "contains keyword 'hook'",
+          "recent process (created 1586s ago)"
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2025-10-05T10:09:52.916659Z",
+    "total_scanned": 302,
+    "suspicious_count": 1,
+    "top_suspicious": [
+      {
+        "pid": 8944,
+        "name": "PdfPro7Hook.exe",
+        "exe": "C:\\Program Files (x86)\\Nuance\\PDF Professional 7\\PdfPro7Hook.exe",
+        "cmdline": [
+          "C:\\Program Files (x86)\\Nuance\\PDF Professional 7\\PdfPro7Hook.exe"
+        ],
+        "username": "SANJAY\\Sanjay",
+        "create_time": 1759658020.891426,
+        "score": 4,
+        "reasons": [
+          "contains keyword 'hook'",
+          "recent process (created 961s ago)"
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2025-10-05T10:05:29.901600Z",
+    "total_scanned": 302,
+    "suspicious_count": 1,
+    "top_suspicious": [
+      {
+        "pid": 8944,
+        "name": "PdfPro7Hook.exe",
+        "exe": "C:\\Program Files (x86)\\Nuance\\PDF Professional 7\\PdfPro7Hook.exe",
+        "cmdline": [
+          "C:\\Program Files (x86)\\Nuance\\PDF Professional 7\\PdfPro7Hook.exe"
+        ],
+        "username": "SANJAY\\Sanjay",
+        "create_time": 1759658020.891426,
+        "score": 4,
+        "reasons": [
+          "contains keyword 'hook'",
+          "recent process (created 698s ago)"
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2025-10-05T10:01:09.928957Z",
+    "total_scanned": 310,
+    "suspicious_count": 2,
+    "top_suspicious": [
+      {
+        "pid": 8944,
+        "name": "PdfPro7Hook.exe",
+        "exe": "C:\\Program Files (x86)\\Nuance\\PDF Professional 7\\PdfPro7Hook.exe",
+        "cmdline": [
+          "C:\\Program Files (x86)\\Nuance\\PDF Professional 7\\PdfPro7Hook.exe"
+        ],
+        "username": "SANJAY\\Sanjay",
+        "create_time": 1759658020.891426,
+        "score": 4,
+        "reasons": [
+          "contains keyword 'hook'",
+          "recent process (created 436s ago)"
+        ]
+      },
+      {
+        "pid": 20648,
+        "name": "python.exe",
+        "exe": "C:\\Users\\Sanjay\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "cmdline": [
+          "C:\\Users\\Sanjay\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "fake_keylogger.py"
+        ],
+        "username": "SANJAY\\Sanjay",
+        "create_time": 1759658420.6453245,
+        "score": 4,
+        "reasons": [
+          "contains keyword 'keylog'",
+          "recent process (created 42s ago)"
+        ]
+      }
+    ]
+  },
+  {
+    "timestamp": "2025-10-05T09:58:56.831195Z",
+    "total_scanned": 312,
+    "suspicious_count": 1,
+    "top_suspicious": [
+      {
+        "pid": 8944,
+        "name": "PdfPro7Hook.exe",
+        "exe": "C:\\Program Files (x86)\\Nuance\\PDF Professional 7\\PdfPro7Hook.exe",
+        "cmdline": [
+          "C:\\Program Files (x86)\\Nuance\\PDF Professional 7\\PdfPro7Hook.exe"
+        ],
+        "username": "SANJAY\\Sanjay",
+        "create_time": 1759658020.891426,
+        "score": 4,
+        "reasons": [
+          "contains keyword 'hook'",
+          "recent process (created 303s ago)"
+        ]
+      }
+    ]
+  }
+]

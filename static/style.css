@@ -1,0 +1,155 @@
+/* ---------- Base Setup ---------- */
+* {
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", system-ui, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #eef3fb 0%, #f7faff 100%);
+  color: #0f172a;
+}
+
+/* ---------- Header ---------- */
+.topbar {
+  background: linear-gradient(90deg, #0f172a, #0b84ff);
+  color: white;
+  padding: 22px 20px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(11, 132, 255, 0.2);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0.5px;
+}
+
+.muted {
+  opacity: 0.9;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* ---------- Container ---------- */
+.container {
+  padding: 30px 20px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* ---------- Controls ---------- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+  justify-content: center;
+}
+
+.controls button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #0b84ff;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 4px 14px rgba(11, 132, 255, 0.3);
+  transition: all 0.25s ease;
+}
+
+.controls button:hover {
+  transform: translateY(-2px);
+  background: #0066e6;
+}
+
+.controls label {
+  font-size: 14px;
+  background: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(11, 132, 255, 0.1);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: white;
+  padding: 18px 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(11, 132, 255, 0.1);
+  margin-bottom: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(11, 132, 255, 0.15);
+}
+
+.card h2 {
+  color: #0b84ff;
+  font-size: 18px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #e6f0ff;
+  padding-bottom: 6px;
+}
+
+#summaryContent, #historyContent {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---------- Suspicious Processes List ---------- */
+.scan-entry {
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+}
+
+.scan-summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: #0b84ff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.scan-summary:hover {
+  text-decoration: underline;
+}
+
+.suspicious-list {
+  margin-top: 6px;
+  margin-left: 18px;
+  list-style-type: disc;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #444;
+  background: #f2f7ff;
+  border-top: 2px solid #0b84ff20;
+  margin-top: 40px;
+}
+
+.footer span {
+  color: #0b84ff;
+  font-weight: 600;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(8px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.card, .controls, .topbar {
+  animation: fadeIn 0.6s ease forwards;
+}

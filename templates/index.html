@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Keylogger Detection Tool</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Keylogger Detection Tool (Web)</h1>
+    <p class="muted">Educational — not a replacement for antivirus</p>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <button id="scanBtn">Run Scan Now</button>
+      <button id="exportBtn">Download History</button>
+      <label>Auto-scan interval: <span id="intervalLabel">30</span> mins</label>
+    </div>
+
+    <section id="summary" class="card">
+      <h2>Last Scan Summary</h2>
+      <div id="summaryContent">No scans yet. Click <strong>Run Scan Now</strong>.</div>
+    </section>
+
+    <section id="history" class="card">
+      <h2>Scan History (Latest)</h2>
+      <div id="historyContent">No history available.</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Made for learning • Use responsibly<br>
+    Developed by <span>Sanjay Panneerselvan</span>
+  </footer>
+
+  <script>
+    async function runScan(){
+      document.getElementById('scanBtn').disabled = true;
+      document.getElementById('summaryContent').innerText = 'Scanning...';
+      try{
+        const res = await fetch('/api/scan', {method:'POST'});
+        const j = await res.json();
+        if(j.ok){
+          const s = j.summary;
+          document.getElementById('summaryContent').innerHTML = 
+            `Timestamp: ${s.timestamp}<br/>Total scanned: ${s.total_scanned}<br/>Suspicious: ${s.suspicious_count}`;
+          loadHistory();
+        } else {
+          document.getElementById('summaryContent').innerText = j.error || 'Scan failed';
+        }
+      }catch(e){
+        document.getElementById('summaryContent').innerText = e.toString();
+      }finally{
+        document.getElementById('scanBtn').disabled = false;
+      }
+    }
+
+    async function loadHistory(){
+      const res = await fetch('/api/history');
+      const history = await res.json();
+      const el = document.getElementById('historyContent');
+      if(!history || history.length===0){
+        el.innerText = 'No history available.';
+        return;
+      }
+
+      let html = '';
+      history.slice(0,20).forEach((scan, idx) => {
+        html += `
+        <div class="scan-entry">
+          <div class="scan-summary" onclick="toggleDetails(${idx})">
+            <strong>${scan.timestamp}</strong> — Scanned: ${scan.total_scanned} — Suspicious: ${scan.suspicious_count}
+            <span class="toggle-indicator" id="indicator-${idx}">[+]</span>
+          </div>
+          <div class="scan-details" id="details-${idx}" style="display:none;">
+        `;
+
+        if(scan.top_suspicious && scan.top_suspicious.length > 0){
+          html += '<ul class="suspicious-list">';
+          scan.top_suspicious.forEach(proc => {
+            html += `<li>
+                       <strong>${proc.name}</strong> (PID: ${proc.pid}) — Score: ${proc.score}<br/>
+                       <em>Reasons:</em> ${proc.reasons ? proc.reasons.join(', ') : 'N/A'}<br/>
+                       <em>Path:</em> ${proc.exe || 'N/A'}
+                     </li>`;
+          });
+          html += '</ul>';
+        } else {
+          html += '<p>No suspicious processes detected.</p>';
+        }
+
+        html += `</div></div><hr/>`;
+      });
+
+      el.innerHTML = html;
+    }
+
+    function toggleDetails(idx){
+      const details = document.getElementById(`details-${idx}`);
+      const indicator = document.getElementById(`indicator-${idx}`);
+      if(details.style.display === 'none'){
+        details.style.display = 'block';
+        indicator.innerText = '[-]';
+      } else {
+        details.style.display = 'none';
+        indicator.innerText = '[+]';
+      }
+    }
+
+    document.getElementById('scanBtn').addEventListener('click', runScan);
+
+    document.getElementById('exportBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('exportBtn');
+      btn.disabled = true;
+      btn.innerText = 'Preparing PDF...';
+      try {
+        const res = await fetch('/api/export_pdf');
+        if (!res.ok) throw new Error('PDF generation failed');
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'scan_history.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+      } catch (e) {
+        alert('Failed to download PDF: ' + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Download History';
+      }
+    });
+
+    window.onload = loadHistory;
+  </script>
+</body>
+</html>
